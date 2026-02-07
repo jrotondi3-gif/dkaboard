@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Desk Dashboard</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #0f1115;
+    color: #ffffff;
+    font-family: "Inter", "Segoe UI", sans-serif;
+  }
+
+  .container {
+    display: grid;
+    grid-template-rows: 18% 32% 50%;
+    height: 100vh;
+    padding: 24px;
+    box-sizing: border-box;
+    gap: 20px;
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .clock {
+    font-size: 96px;
+    font-weight: 300;
+  }
+
+  .date {
+    font-size: 28px;
+    opacity: 0.8;
+  }
+
+  .weather {
+    text-align: right;
+    font-size: 28px;
+  }
+
+  .calendar {
+    font-size: 26px;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+
+  .calendar h2 {
+    margin: 0 0 10px 0;
+    font-weight: 400;
+    opacity: 0.9;
+  }
+
+  .radar {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- TOP ROW -->
+  <div class="top">
+    <div>
+      <div class="clock" id="clock"></div>
+      <div class="date" id="date"></div>
+    </div>
+
+    <div class="weather">
+      <!-- Replace with your preferred embed -->
+      <iframe src="https://forecast7.com/en/40d71n74d01/new-york/?unit=us"></iframe>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="calendar">
+    <h2>Upcoming Events</h2>
+    <!-- Google Calendar Agenda Embed -->
+    <iframe
+      src="https://calendar.google.com/calendar/embed?mode=AGENDA&bgcolor=%230f1115&color=%23ffffff"
+      style="filter: invert(1) hue-rotate(180deg);">
+    </iframe>
+  </div>
+
+  <!-- WEATHER RADAR -->
+  <div class="radar">
+    <!-- Windy Radar -->
+    <iframe
+      src="https://embed.windy.com/embed2.html?lat=40.7&lon=-74.0&zoom=8&level=surface&overlay=rain">
+    </iframe>
+  </div>
+
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+}
+
+updateClock();
+setInterval(updateClock, 60000);
+</script>
+</body>
+</html>
